@@ -7,7 +7,12 @@ service cloud.firestore {
         && request.resource.data.autorUid == request.auth.uid
         && request.resource.data.texto is string
         && request.resource.data.texto.size() > 0;
-      // TODO EXAMEN F3: permitir borrar únicamente al autor autenticado.
+
+      // TODO EXAMEN F3: Permite borrar una publicación únicamente si existe sesión y el UID autenticado coincide con el
+                         autor guardado en el documento.
+
+      allow delete: if request.auth != null && request.resource.data.autorUid == request.auth.uid;
+
       allow delete: if false;
     }
     match /{document=**} { allow read, write: if false; }
