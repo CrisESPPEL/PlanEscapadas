@@ -10,8 +10,13 @@ class DetalleActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_detalle)
         val titulo = intent.getStringExtra("TITULO") ?: "Sin título"
-        // TODO EXAMEN B3: recupera la ciudad con su valor alternativo.
-        val ciudad = "Ciudad no disponible"
+
+        // TODO EXAMEN B3: Recupera la ciudad de ese Intent y muéstrala. Si no llega el dato, utiliza «Ciudad no
+        //  disponible». El TextView ya está enlazado..
+
+        // Recuperamos la ciudad de la misma manera que el titulo y la mostramos.
+        val ciudad = intent.getStringExtra("CIUDAD") ?: "Ciudad no disponible"
+
         findViewById<TextView>(R.id.tvTituloDetalle).text = titulo
         findViewById<TextView>(R.id.tvCiudadDetalle).text = ciudad
         findViewById<Button>(R.id.btnVolver).setOnClickListener { finish() }

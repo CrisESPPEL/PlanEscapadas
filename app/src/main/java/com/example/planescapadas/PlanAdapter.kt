@@ -31,8 +31,21 @@ class PlanAdapter(private val alPulsar: (Plan) -> Unit) : RecyclerView.Adapter<P
         // Muestra la foto de cada plan con Glide si fotoUrl tiene contenido. Si no existe o está vacía,
         // limpia la imagen anterior y oculta el ImageView. Recuerda que las filas se reutilizan
 
-        Glide.with(h.imagen).clear(h.imagen)
-        h.imagen.visibility = View.GONE
+        if (plan.fotoUrl?.isNotEmpty() ?: false) {
+            // Si la imagen del plan no está vacía, se muestra con Glide.
+            Glide.with(h.imagen).load(plan.fotoUrl).into(h.imagen)
+            h.imagen.visibility = View.VISIBLE
+
+        } else {
+            // Si la imagen está vacía, se limpia y se oculta.
+            Glide.with(h.imagen).clear(h.imagen)
+            h.imagen.visibility = View.GONE
+
+        }
+
+
+        //Glide.with(h.imagen).clear(h.imagen)
+        //h.imagen.visibility = View.GONE
 
         h.itemView.setOnClickListener { alPulsar(plan) }
     }
