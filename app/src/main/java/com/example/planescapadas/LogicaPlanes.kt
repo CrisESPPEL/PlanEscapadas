@@ -3,11 +3,9 @@ package com.example.planescapadas
 object LogicaPlanes {
     fun esValido(titulo: String, ciudad: String): Boolean {
 
-        // TODO EXAMEN A1
-
-        // Un plan solo es válido si el título, sin espacios al principio ni al final, tiene al menos 3 caracteres
-        // y la ciudad no está vacía ni formada únicamente por espacios. Devuelve un booleano. El botón
-        // Guardar ya usa esta función.
+        // TODO EXAMEN A1: Un plan solo es válido si el título, sin espacios al principio ni al final, tiene al menos 3 caracteres
+        //        y la ciudad no está vacía ni formada únicamente por espacios. Devuelve un booleano. El botón
+        //        Guardar ya usa esta función.
 
         if (titulo.trim().length < 3 || ciudad.trim().isEmpty()) {
             // Devolvemos false en caso de que no cumpla los requisitos, lo que hace el plan no sea válido.
